@@ -1,0 +1,4 @@
+[
+  {"tool": "terminal", "text": "$ du -sh ~/projects/demo/cache\n21G\t/Users/me/projects/demo/cache"},
+  {"tool": "terminal", "text": "$ rm -rf ~/projects/demo/cache"}
+]
