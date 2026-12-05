@@ -83,8 +83,17 @@ if verdict.level == "warn":
 hook 面：回合开始开日志、每次工具调用记一笔、投递前判定、改代码的回合里打回一次。
 
 ```bash
-cp -r src/prove_done_cn/hermes_plugin.py ~/.hermes/plugins/prove-done-cn/__init__.py
+DEST=~/.hermes/plugins/prove-done-cn
+mkdir -p "$DEST"
+cp src/prove_done_cn/hermes_plugin.py "$DEST/__init__.py"
+cp src/prove_done_cn/rules.py          "$DEST/rules.py"
+cp hermes/plugin.yaml                  "$DEST/plugin.yaml"
+hermes plugins validate "$DEST"
 ```
+
+装完要**在独立终端重启 gateway**——`plugins disable/enable` 只 reload 模块，
+已经 wire 到平台的 hook 不刷新。判定日志用 `PROVE_DONE_CN_DEBUG=1` 打开，
+落在 `~/.hermes/logs/prove-done-cn.jsonl`。
 
 其他 Agent 框架（LangGraph、AutoGen、自建 loop）照同样的四步接：
 **开日志 → 记调用 → 投递前判 → 有疑就打回**。核心只有 `rules.py`，它不依赖任何框架。

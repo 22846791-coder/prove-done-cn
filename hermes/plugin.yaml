@@ -1,0 +1,22 @@
+name: prove-done-cn
+label: Prove Done (中文证据门)
+kind: standalone
+manifest_version: 2
+version: "0.1.0"
+author: "chaowei"
+description: >
+  Chinese-language evidence gate for completion and negative-existence claims,
+  inspired by xiaogeli/claude-prove-done (MIT) whose trigger regexes are
+  English-only. Before a reply is delivered, the plugin matches claims like
+  "已删除 / 不存在 / 未生效 / 零备份" against the tool calls made in the SAME turn;
+  a claim whose subject (path, file, backticked token, count) never appears in a
+  tool input or result gets an appended 证据门 note instead of being silently
+  trusted. Also nudges again at the pre_verify gate for coding turns, and
+  carries unbacked claims into the next turn as a one-shot reminder.
+  Append-only and idempotent: model text is never deleted or rewritten.
+  Disable with `hermes plugins disable prove-done-cn` or PROVE_DONE_CN=off.
+provides_hooks:
+  - pre_llm_call
+  - post_tool_call
+  - transform_llm_output
+  - pre_verify
