@@ -142,4 +142,8 @@ hermes plugins validate "$DEST"
 思路来自 [xiaogeli/claude-prove-done](https://github.com/xiaogeli/claude-prove-done)（MIT）的
 Stop-hook 完成声明门。中文触发词、主体抽取、判定模型是独立实现，代码没有拷贝。
 
+The trigger-vocabulary approach is inspired by xiaogeli/claude-prove-done (MIT).
+No source code is copied from it; the Chinese phrase patterns, subject extraction
+and verdict model here are an independent implementation.
+
 MIT License.
