@@ -1,5 +1,7 @@
 # prove-done-cn
 
+[![test](https://github.com/22846791-coder/prove-done-cn/actions/workflows/test.yml/badge.svg)](https://github.com/22846791-coder/prove-done-cn/actions/workflows/test.yml)
+
 **中文回复里的「已删除 / 不存在 / 已完成」，本回合一次工具都没跑过，它就能给你标出来。**
 
 一个纯正则的检测器，约 300 行，无依赖、无模型调用、26 KB 正文判定 10 ms。
