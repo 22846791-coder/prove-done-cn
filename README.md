@@ -131,6 +131,10 @@ hermes plugins validate "$DEST"
 
 改完跑 `pytest -q`，再拿自己真实的对话记录过一遍——测试用例只能证明改对了这一个形状。
 
+## 使用与贡献
+
+业余时间维护的个人项目，**不接受赞助、不接商业合作**。Issue 和 PR 欢迎。
+
 ## 来源
 
 思路来自 [xiaogeli/claude-prove-done](https://github.com/xiaogeli/claude-prove-done)（MIT）的
